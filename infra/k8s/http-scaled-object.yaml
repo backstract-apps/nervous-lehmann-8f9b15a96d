@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: nervous-lehmann-8f9b15a96d-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-ddbe1c-coll-96e8f233627a470586be56966786845a/ # e.g. /infallible-naveen-... nervous-lehmann-8f9b15a96d/
+  scaleTargetRef:
+    name: nervous-lehmann-8f9b15a96d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: nervous-lehmann-8f9b15a96d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
